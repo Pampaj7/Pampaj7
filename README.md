@@ -1,133 +1,60 @@
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0066ff,100:00ccff&height=200&section=header&text=Leonardo%20Pampaloni&fontSize=70&fontAlignY=35&animation=twinkling&fontColor=fff&desc=3D%20Vision%20%7C%20Medical%20AI%20%7C%20Green%20AI&descSize=20&descAlignY=60" width="100%" />
-</div>
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/header-dark-still.webp">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/header-light-still.webp">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.webp">
+    <img src="assets/header-light.webp" width="100%" alt="Leonardo Pampaloni, written in a 3D point cloud that collapses into a spiral galaxy, forms five faces and returns to the name">
+  </picture>
+</p>
 
-<div align="center">
-  <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=24&pause=1000&color=2343F7&center=true&vCenter=true&width=700&lines=Research+Engineer+%40+MICC;3D+Vision+%26+Geometric+Deep+Learning;Identity-Aware+Evaluation+Pipelines;Efficient+%26+Sustainable+AI" />
-  </a>
-</div>
+**PhD fellow in AI at Aalborg University**, Visual Analysis and Perception Lab. I work on 3D vision: recovering stable geometry from noisy measurements, and working out what those measurements really tell us. Before this I was at MICC in Florence and at the Children's Hospital of Philadelphia.
 
-<div align="center">
-  <h1>Hi, I'm Leonardo Pampaloni 👋</h1>
-  <h3>Research Engineer | Computer Vision & Deep Learning</h3>
+[Email](mailto:leonardo.pampaloni29@gmail.com) · [LinkedIn](https://www.linkedin.com/in/leonardo-pampaloni-2737b0353/)
 
-  <p>
-    Building the bridge between <b>State-of-the-Art Research</b> and <b>Production Systems</b>.<br>
-    Focusing on <b>3D Vision</b>, <b>Medical AI</b>, and <b>Efficient Deep Learning</b>.
-  </p>
-</div>
+<img src="assets/brain.svg" width="100%" alt="A terminal training Leonardo as if he were a model, next to a neural network turning noise, stereo, faces and coffee into depth, shape and papers">
 
+<br>
 
-  <div align="center">
-    <br>
-    <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-    <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" />
-    <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" />
-  </div>
+<a href="https://github.com/Pampaj7/TETHER"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tether-still.webp"><img align="right" width="420" src="assets/tether.webp" alt="Depth error on one surgical frame: 25.6 mm with a frozen stereo network, 13.5 mm after adding TETHER"></picture></a>
 
+### [TETHER](https://github.com/Pampaj7/TETHER)
 
+**Steadier depth for surgical robots.** Stereo networks look at one frame at a time, so their depth flickers. TETHER is a small add-on (155k parameters), trained once, that steadies a stereo network without retraining it. It improved all five we tested, including two it had never seen.
 
+[Paper](https://arxiv.org/abs/2612.29012) · [Code](https://github.com/Pampaj7/TETHER)
 
-## 👨‍💻 About Me
+<br clear="both">
+<br>
 
-I am a **Computer Vision & Machine Learning Research Engineer** with a strong background in **Software Engineering**.  
-I don’t just train models — I design **evaluation frameworks, benchmarks, and pipelines** that make research results **reproducible, interpretable, and deployable**.
+<a href="https://github.com/Pampaj7/FORMA"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/forma-still.webp"><img align="right" width="420" src="assets/forma.webp" alt="Two faces compared with the same reference: if size is kept face B is closer, if size is removed face A is closer"></picture></a>
 
-- 🔭 **Current**: Geometric Deep Learning & Diffusion Autoencoders for **3D face reconstruction** @ **MICC (University of Florence)**
-- 🧬 **Medical AI**: Designed and deployed chromosome recognition systems used in hospitals
-- ⚡ **Green AI**: Studying energy efficiency of Deep Learning across languages, frameworks, and hardware
+### [FORMA](https://github.com/Pampaj7/FORMA)
 
----
+**When are two faces alike?** It depends on whether size counts, and the usual alignment step decides that silently. FORMA makes the choice explicit. Its fastest version compares every pair among 10,000 face meshes in about a minute.
 
-## 🔬 Research & Experience
+[Code and results](https://github.com/Pampaj7/FORMA)
 
-### **Computer Vision Engineer — MICC (University of Florence)**
-*3D Vision · Geometric Deep Learning · Cross-Topology Modeling*
-- Developing **DiffusionNet-based autoencoders** for 3D face reconstruction
-- Tackling **cross-topology alignment** (BFM ↔ FLAME ↔ FaceVerse)
-- Designing **identity-aware geometric metrics** beyond Chamfer/L2
+<br clear="both">
+<br>
 
-### **Computer Vision Research Intern — CHOP (Philadelphia, USA)**
-*Evaluation Pipelines · Large-Scale Benchmarking*
-- Architected **FaceBench**, a modular framework for 3D reconstruction evaluation
-- Executed **10k+ mesh comparisons** with automated parallelization (**~10× speedup**)
-- Proposed **identity-aware metrics** outperforming pure geometric distances
+<a href="https://github.com/Pampaj7/folio-releases"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/folio-still.webp"><img align="right" width="420" src="assets/folio.webp" alt="Folio showing a handwritten page with its library and pages panels"></picture></a>
 
-### **Machine Learning Engineer — Software Technologies Lab**
-*Green AI · System Efficiency*
-- Co-authored **Green AI** studies on DL energy efficiency
-- Ran **60+ controlled experiments** across 6 languages & 3 frameworks
-- Observed up to **4.6× energy** and **11× runtime variance**
+### [Folio](https://github.com/Pampaj7/folio-releases)
 
-### **Founder & Technical Lead — Sightcom**
-*Medical AI · Production Systems*
-- Built chromosome detection systems with **95% accuracy** on clinical data
-- Deployed end-to-end pipelines (**PyTorch → ONNX → C++**)
-- Reduced clinical analysis time from **~5 minutes to ~15 seconds**
+**A handwriting notebook that stays on your device.** Pressure-sensitive ink, PDFs you can write on, and sync between your own devices. No account, no servers, no telemetry.
 
----
+[Download](https://github.com/Pampaj7/folio-releases/releases/latest)
 
-## 📚 Publications
+<br clear="both">
+<br>
 
-| Status | Title | Venue |
-| :---: | :--- | :--- |
-| ✅ | **Green AI: Which Programming Language Consumes the Most?**<br>Marini, Pampaloni, Di Martino, Verdecchia, Vicario | [*ICSE / GREENS 2025*](https://arxiv.org/abs/2501.14776) |
-| 🟡 | **Deep Green AI: Energy Efficiency of Deep Learning across Programming Languages and Frameworks**<br>Pampaloni, Pagliocca, Vicario, Verdecchia | *Under Review* |
-| 🟡 | **Evaluating the Energy Consumption of Kubernetes Clusters**<br>Verdecchia, Lago, Pampaloni | *Under Review* |
-| 🧊 | **Cross-Topology Diffusion Autoencoders for Robust 3D Facial Reconstruction**<br>Pampaloni et al. | *In Preparation* |
+<img src="https://raw.githubusercontent.com/Pampaj7/Pampaj7/output/contributions.svg" width="100%" alt="Contributions of the last 26 weeks as an animated 3D landscape, with a ball hopping over the peaks">
 
----
+<br>
 
-## 🧱 Featured Projects
+### Also
 
-### 🧬 [Chromosome Recognition System](https://github.com/Pampaj7/ChromosomesRecognition)
-**Medical AI — Production-Grade**
-- Deep learning framework for chromosome classification in the wild
-- Handles overlaps, folding, and noisy acquisitions  
-- **95% accuracy** on clinical data  
-- *Tech*: PyTorch, OpenCV, NumPy
-
----
-
-### 🔒 [FaceBench (Internal — CHOP)](https://github.com/Pampaj7/WBES-FaceEmbedding)
-**Large-Scale 3D Evaluation Framework**
-- Modular pipeline for evaluating 3D face reconstruction methods
-- Identity-aware metrics, topology handling, automated parallel execution
-- Backbone of WBES and identity consistency studies  
-- *Tech*: Python, PyTorch3D, Trimesh
-
----
-
-### ⚡ [Green AI Benchmarks](https://github.com/Pampaj7/GreenAI)
-**System-Level AI Efficiency Research**
-- Benchmarking training & inference energy cost
-- Cross-language comparison (**Python · C++ · Rust**)
-- Power tracking via **NVIDIA-SMI** and **RAPL**
-
----
-
-## 🧰 Tech Stack
-
-| Area | Technologies |
-| --- | --- |
-| **Languages** | Python, Rust, Java |
-| **Deep Learning** | PyTorch, PyTorch3D, TensorFlow, JAX, ONNX |
-| **3D & Geometry** | Open3D, Trimesh, LibIGL, ICP |
-| **Data & Analysis** | NumPy, SciPy, Pandas |
-| **Tooling** | Git, LaTeX, Linux |
-
----
-
-<div align="center">
-  <a href="mailto:leonardo.pampaloni29@gmail.com">
-    <img src="https://img.shields.io/badge/Email-d14836?style=for-the-badge&logo=gmail&logoColor=white" />
-  </a>
-  <a href="https://github.com/Pampaj7">
-    <img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white" />
-  </a>
-</div>
-
-<div align="center">
-  <img src="https://komarev.com/ghpvc/?username=Pampaj7&style=flat-square&color=blue" />
-</div>
+- **[Deep Green AI](https://github.com/Pampaj7/DeepGreen)**: how much energy the same neural networks use across seven language and framework stacks, measured over 210 training runs.
+- **[Green AI: Which Programming Language Consumes the Most?](https://arxiv.org/abs/2501.14776)**: GREENS 2025, with Marini, Di Martino, Verdecchia and Vicario.
+- **[Chromosome recognition](https://github.com/Pampaj7/ChromosomesRecognition)**: deep learning for reading karyotypes.
+- **Open pull requests** to [DiffusionNet](https://github.com/nmwsharp/diffusion-net/pull/38) (a much faster gradient operator) and [SlicerMorph](https://github.com/SlicerMorph/SlicerMorph/pull/465) (a surface anomaly module).
