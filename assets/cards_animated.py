@@ -1,7 +1,7 @@
 """Animated project cards (reuses the static card helpers)."""
 import os, re, math
 src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"cards.py")).read(); exec(src[:src.index("c=Image.new")].replace("v*k)","v*2000/1500)")); exec(src[src.index("al=Image.open"):src.index("c=Image.new",src.index("al=Image.open"))].replace("v*k)","v*1758/1500)"))
-FPS=15; COR=np.array(rounded(Image.new("RGB",(W,H)),28))[...,3]; HOT=(255,176,72); GRN=(45,240,170); PNK=(255,61,139)
+FPS=15; COR=np.array(rounded(Image.new("RGB",(W,H)),28))[...,3]; HOT=(255,176,72); GRN=(122,184,250); PNK=(217,115,13)
 ez=lambda u:(lambda v:v*v*(3-2*v))(min(max(u,0),1))
 def out(fr,n,q=60):
     fs=[]

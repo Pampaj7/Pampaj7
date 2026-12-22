@@ -1,11 +1,11 @@
 import math
-L=[("$","python leonardo.py --mode researcher --sleep 0","#e6edf3"),("[init]","florence ok, philadelphia ok, aalborg ok","#2df0aa"),("[data]","reading pure noise... found a face","#00c8f5"),("[train]","step 1: depth flickers","#ffe14d"),("[train]","step 2: depth flickers less","#ffe14d"),("[warn]","coffee buffer low, refilling","#ff7a3d"),("[eval]","reviewer 2 is not convinced","#ff3d8b"),("[train]","resuming from checkpoint","#ffe14d")]
+L=[("$","python leonardo.py --mode researcher --sleep 0","#e6edf3"),("[init]","florence ok, philadelphia ok, aalborg ok","#b4dcff"),("[data]","reading pure noise... found a face","#5aa2ee"),("[train]","step 1: depth flickers","#ffc76b"),("[train]","step 2: depth flickers less","#ffc76b"),("[warn]","coffee buffer low, refilling","#ff9a3c"),("[eval]","reviewer 2 is not convinced","#ff9a3c"),("[train]","resuming from checkpoint","#ffc76b")]
 T=16; css=[];txt=[];t=.4
 for i,(a,b,c) in enumerate(L):
     n=len(a)+1+len(b); d=n*.035; p0,p1=100*t/T,100*(t+d)/T; y=112+i*37; w=n*11.3+8
     css.append(f"@keyframes t{i}{{0%,{p0:.2f}%{{transform:scaleX(0)}}{p1:.2f}%,96%{{transform:scaleX(1)}}96.1%,100%{{transform:scaleX(0)}}}}#c{i} rect{{animation:t{i} {T}s steps({n}) infinite;transform-origin:40px 0}}")
     txt.append(f'<clipPath id="c{i}"><rect x="40" y="{y-26}" width="{w:.0f}" height="36"/></clipPath><text x="40" y="{y}" clip-path="url(#c{i})" textLength="{n*11.3:.0f}" xml:space="preserve"><tspan fill="{c}" font-weight="700">{a}</tspan><tspan fill="{"#e6edf3" if i==0 else "#b6c0cc"}"> {b}</tspan></text>'); t+=d+.75
-X=[760,868,976,1072]; NL=[4,6,6,3]; C=["#2f6eff","#00c8f5","#2df0aa","#ff3d8b"]; yy=lambda l,k:222+(k-(NL[l]-1)/2)*(52 if NL[l]<6 else 46)
+X=[760,868,976,1072]; NL=[4,6,6,3]; C=["#2a62c4","#5aa2ee","#b4dcff","#ff9a3c"]; yy=lambda l,k:222+(k-(NL[l]-1)/2)*(52 if NL[l]<6 else 46)
 e=[];p=[];q=0
 for l in range(3):
     for a in range(NL[l]):
@@ -22,5 +22,5 @@ open("brain.svg","w").write(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox=
 .p{{stroke-width:3;stroke-linecap:round;stroke-dasharray:.16 1.2;animation:p 2.2s linear infinite}}@keyframes p{{from{{stroke-dashoffset:.16}}to{{stroke-dashoffset:-1.04}}}}
 .n{{animation:n 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}}@keyframes n{{0%,100%{{transform:scale(.8);opacity:.6}}50%{{transform:scale(1.25);opacity:1}}}}
 {"".join(css)}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>
-<rect width="1200" height="420" rx="28" fill="#11161f"/><circle cx="46" cy="42" r="8" fill="#ff3d8b"/><circle cx="72" cy="42" r="8" fill="#ffe14d"/><circle cx="98" cy="42" r="8" fill="#2df0aa"/>
+<rect width="1200" height="420" rx="28" fill="#11161f"/><circle cx="46" cy="42" r="8" fill="#ff9a3c"/><circle cx="72" cy="42" r="8" fill="#ffc76b"/><circle cx="98" cy="42" r="8" fill="#b4dcff"/>
 {"".join(txt)}<path d="{"".join(e)}" stroke="#2b3442" stroke-width="1.2" fill="none"/>{"".join(p)}{"".join(n)}</svg>''')

@@ -10,7 +10,7 @@ streak = run = 0
 for d in days:
     run = run + 1 if d["contributionCount"] else 0; streak = max(streak, run)
 
-RAMP = [(74, 40, 190), (47, 110, 255), (0, 200, 245), (45, 240, 170), (255, 225, 77), (255, 122, 61), (255, 61, 139)]
+RAMP = [(28, 58, 130), (42, 98, 196), (90, 162, 238), (180, 220, 255), (255, 243, 220), (255, 199, 107), (255, 154, 60)]
 def ramp(u, k=1.0):
     u = min(max(u, 0), 1) * (len(RAMP) - 1); i = min(int(u), len(RAMP) - 2); f = u - i
     return "#%02x%02x%02x" % tuple(round((a + (b - a) * f) * k) for a, b in zip(RAMP[i], RAMP[i + 1]))
@@ -51,6 +51,6 @@ text{{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Ari
 <text x="48" y="76" font-size="46" font-weight="750" fill="#e6edf3">{cal["totalContributions"]:,} contributions</text>
 <text x="48" y="112" font-size="23" fill="#919ba8">in the last year. These are the latest {WEEKS} weeks, and an optimizer trying to climb them</text>
 {"".join(out)}{ball}
-<g font-size="23" fill="#919ba8"><text x="48" y="536">best day <tspan fill="#ffe14d" font-weight="700">{top}</tspan></text><text x="210" y="536">longest streak <tspan fill="#2df0aa" font-weight="700">{streak} days</tspan></text></g>
+<g font-size="23" fill="#919ba8"><text x="48" y="536">best day <tspan fill="#ffc76b" font-weight="700">{top}</tspan></text><text x="210" y="536">longest streak <tspan fill="#5aa2ee" font-weight="700">{streak} days</tspan></text></g>
 </svg>'''
 open(sys.argv[1], "w").write(svg)

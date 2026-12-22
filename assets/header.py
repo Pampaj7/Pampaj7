@@ -65,8 +65,8 @@ o = np.argsort(FACE[:, 0] + CX + rng.normal(0, 60, N)); FACE, NORM, CX, KS = FAC
 LIGHT = np.array([-.55, .5, .67])
 delay = rng.uniform(0, 1, N) * .8 + .2 * np.abs(TEXT[:, 0]) / 520; ph = rng.uniform(0, 2 * np.pi, (N, 3)); size = rng.uniform(.55, 1.25, N)
 
-ramp = {"dark": ["#6a35ff", "#2f7bff", "#00d0ff", "#2df0aa", "#ffe14d", "#ff7a3d", "#ff3d8b"],
-        "light": ["#6a35ff", "#1f5fe0", "#0088c0", "#059669", "#c98a00", "#e8590c", "#e0246e"]}[mode]
+ramp = {"dark": ["#16347a", "#2a62c4", "#5aa2ee", "#b4dcff", "#fff3dc", "#ffc76b", "#ff9a3c"],
+        "light": ["#7fa6de", "#3f78c8", "#1f55a6", "#143a78", "#5a4a3a", "#b5651d", "#d9730d"]}[mode]
 ramp = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in ramp], float)
 def color(u):
     u = np.clip(u, 0, 1) * (len(ramp) - 1); i = np.minimum(u.astype(int), len(ramp) - 2); f = (u - i)[:, None]
@@ -83,7 +83,7 @@ def frame(k):
     sweep = ((t + 1.6) % T) / 3.4                                   # disparity wave crossing the letters
     wave = np.exp(-((TEXT[:, 0] / 1100 + .5 - (sweep * 1.5 - .25)) / .11) ** 2)
     Tx = TEXT.copy(); Tx[:, 2] += 46 * wave; Tx = rot(Tx, .16 * np.sin(w), .05 * np.cos(w)) + .5 * breathe
-    uT = .46 + .40 * np.sin(TEXT[:, 0] / 260 - 2 * w + TEXT[:, 1] / 300) + .003 * TEXT[:, 2] + .35 * wave
+    uT = .36 + .12 * np.sin(TEXT[:, 0] / 260 - 2 * w + TEXT[:, 1] / 300) + .002 * TEXT[:, 2] + .55 * wave
     Fr = np.empty_like(FACE); Nr = np.empty_like(NORM); v = np.clip((t - 4.4) / 3.9, 0, 1)
     for cx in np.unique(CX):
         s = CX == cx; yaw = .62 * np.sin(np.pi * (v - .5) * 1.5 - cx / 520); Fr[s] = rot(FACE[s], yaw, .07); Nr[s] = rot(NORM[s], yaw, .07)
