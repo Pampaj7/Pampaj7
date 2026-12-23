@@ -11,7 +11,7 @@
 
 [Email](mailto:leonardo.pampaloni29@gmail.com) · [LinkedIn](https://www.linkedin.com/in/leonardo-pampaloni-2737b0353/)
 
-<img src="assets/brain.svg" width="100%" alt="A terminal training Leonardo as if he were a model, next to a neural network turning noise, stereo, faces and coffee into depth, shape and papers">
+<img src="https://raw.githubusercontent.com/Pampaj7/Pampaj7/output/terminal.svg" width="100%" alt="A terminal listing my latest public commits and releases, next to a neural network turning noise, stereo, faces and coffee into depth, shape and papers">
 
 <br>
 
@@ -49,6 +49,37 @@
 <br>
 
 <img src="https://raw.githubusercontent.com/Pampaj7/Pampaj7/output/contributions.svg" width="100%" alt="Contributions of the last 26 weeks as an animated 3D landscape, with a ball hopping over the peaks">
+
+<br>
+
+### Help me find the global minimum
+
+It is dark, and you only see the ground where the ball has been. Low is warm, high is blue. Pick a direction, submit the issue that opens, and the ball takes one step. Whoever reaches the bottom goes on the board, and a new landscape starts.
+
+<img src="https://raw.githubusercontent.com/Pampaj7/Pampaj7/game/board.svg" width="100%" alt="A mostly dark loss landscape with a ball on it, the current loss and the names of the winners">
+
+<p align="center">
+<a href="https://github.com/Pampaj7/Pampaj7/issues/new?title=descend%3A+up-left&body=Just+press+the+green+button.+The+ball+moves+in+about+half+a+minute."><img src="assets/move-up-left.svg" width="84" alt="Move up and left"></a> <a href="https://github.com/Pampaj7/Pampaj7/issues/new?title=descend%3A+up-right&body=Just+press+the+green+button.+The+ball+moves+in+about+half+a+minute."><img src="assets/move-up-right.svg" width="84" alt="Move up and right"></a><br>
+<a href="https://github.com/Pampaj7/Pampaj7/issues/new?title=descend%3A+down-left&body=Just+press+the+green+button.+The+ball+moves+in+about+half+a+minute."><img src="assets/move-down-left.svg" width="84" alt="Move down and left"></a> <a href="https://github.com/Pampaj7/Pampaj7/issues/new?title=descend%3A+down-right&body=Just+press+the+green+button.+The+ball+moves+in+about+half+a+minute."><img src="assets/move-down-right.svg" width="84" alt="Move down and right"></a>
+</p>
+
+<sub>The picture here can lag a few minutes. The reply to your move always shows the fresh one.</sub>
+
+<br>
+
+### Test your stereo matching
+
+<img src="assets/stereogram.webp" width="100%" alt="Autostereogram: blue and amber noise that hides a 3D shape">
+
+There is a shape in this noise. Relax your eyes, as if looking at something far behind the screen, until the two white dots become three. Then wait.
+
+<details>
+<summary>My eyes did not converge</summary>
+<br>
+<img src="assets/stereogram-solved.webp" width="100%" alt="The hidden shape: a face, recovered as a disparity map">
+
+This is what plain block matching recovers from the picture above.
+</details>
 
 <br>
 

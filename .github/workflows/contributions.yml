@@ -1,12 +1,12 @@
-name: Contribution landscape
+name: Live pictures
 
 on:
   schedule:
-    - cron: '17 4 * * *'
+    - cron: '17 */6 * * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['assets/contributions.py', '.github/workflows/contributions.yml']
+    paths: ['assets/contributions.py', 'assets/terminal.py', '.github/workflows/contributions.yml']
 
 permissions:
   contents: write
@@ -16,11 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Draw the landscape and push it to the output branch
+      - name: Draw the landscape and the terminal, push them to the output branch
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          mkdir out && python3 assets/contributions.py out/contributions.svg
-          cd out && git init -q -b output && git add contributions.svg
-          git -c user.name="Leonardo Pampaloni" -c user.email="89346168+Pampaj7@users.noreply.github.com" commit -q -m "Update contribution landscape"
+          mkdir out && python3 assets/contributions.py out/contributions.svg && python3 assets/terminal.py out/terminal.svg
+          cd out && git init -q -b output && git add .
+          git -c user.name="Leonardo Pampaloni" -c user.email="89346168+Pampaj7@users.noreply.github.com" commit -q -m "Update live pictures"
           git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
