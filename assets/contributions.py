@@ -1,56 +1,47 @@
-"""Contribution calendar as an animated 3D landscape. Usage: GITHUB_TOKEN=... contributions.py out.svg"""
-import json, os, sys, urllib.request
-Q = 'query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionCount date weekday}}}}}}'
+"""Contributions as an ASCII city at night: one tower per day. Usage: GITHUB_TOKEN=... contributions.py out.svg"""
+import datetime, json, os, random, sys, urllib.request
+Q = 'query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionCount date}}}}}}'
 req = urllib.request.Request("https://api.github.com/graphql", json.dumps({"query": Q, "variables": {"u": "Pampaj7"}}).encode(),
                              {"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"], "User-Agent": "profile-readme"})
 cal = json.load(urllib.request.urlopen(req, timeout=60))["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-weeks = [w["contributionDays"] for w in cal["weeks"]]
-days = [d for w in weeks for d in w]; top = max(d["contributionCount"] for d in days) or 1
+days = [d for w in cal["weeks"] for d in w["contributionDays"]]; top = max(d["contributionCount"] for d in days) or 1
 streak = run = 0
-for d in days:
-    run = run + 1 if d["contributionCount"] else 0; streak = max(streak, run)
+for d in days: run = run + 1 if d["contributionCount"] else 0; streak = max(streak, run)
 
-RAMP = [(28, 58, 130), (42, 98, 196), (90, 162, 238), (180, 220, 255), (255, 243, 220), (255, 199, 107), (255, 154, 60)]
-def ramp(u, k=1.0):
-    u = min(max(u, 0), 1) * (len(RAMP) - 1); i = min(int(u), len(RAMP) - 2); f = u - i
-    return "#%02x%02x%02x" % tuple(round((a + (b - a) * f) * k) for a, b in zip(RAMP[i], RAMP[i + 1]))
-WEEKS = 26
-A, B, O = (36.5, 6.6), (-20.5, 14.5), (182, 226)
-def height(c): return 3 if not c else 18 + 150 * (c / top) ** .5
-def poly(pts, fill): return '<path d="M%sZ" fill="%s"/>' % ("L".join("%.1f %.1f" % p for p in pts), fill)
-
-out, hops = [], []
-for i, week in enumerate(weeks[-WEEKS:]):
-    g, best = [], None
-    for d in week:
-        j, c = d["weekday"], d["contributionCount"]; h = height(c); u = (c / top) ** .5
-        x, y = O[0] + i * A[0] + j * B[0], O[1] + i * A[1] + j * B[1]; s = .86
-        p = [(x, y), (x + A[0] * s, y + A[1] * s), (x + (A[0] + B[0]) * s, y + (A[1] + B[1]) * s), (x + B[0] * s, y + B[1] * s)]
-        t = [(a, b - h) for a, b in p]; col = (lambda k: ramp(.12 + .88 * u, k)) if c else (lambda k: ramp(0, .22 + .12 * k))
-        g += [poly([p[3], p[2], t[2], t[3]], col(.62)), poly([p[1], p[2], t[2], t[1]], col(.42)), poly(t, col(1))]
-        if c and (best is None or c > best[0]): best = (c, (t[0][0] + t[2][0]) / 2, (t[0][1] + t[2][1]) / 2)
-    out.append('<g class="w" style="animation-delay:%.2fs,%.2fs"><title>%s</title>%s</g>' % (i * .05, i * .23 - 6, week[0]["date"], "".join(g)))
-    if best: hops.append(best[1:])
-path = ""
-if hops:
-    path = "M%.1f %.1f" % hops[0]
-    for (x0, y0), (x1, y1) in zip(hops, hops[1:]): path += "Q%.1f %.1f %.1f %.1f" % ((x0 + x1) / 2, min(y0, y1) - 60 - (x1 - x0) * .3, x1, y1)
-ball = f'''<path d="{path}" class="trail" pathLength="1"/><g class="ball"><circle r="17" fill="#ffffff" opacity=".16"/><circle r="7.5" fill="#fff"/>
-<animateMotion dur="12s" repeatCount="indefinite" calcMode="paced" path="{path}"/></g>''' if len(hops) > 1 else ""
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-label="{cal["totalContributions"]} contributions in the last year, drawn as a 3D landscape">
-<style>
-text{{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}}
-.w{{animation:drop .8s cubic-bezier(.2,1.5,.4,1) backwards,bob 6s ease-in-out infinite}}
-.trail{{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;opacity:.55;stroke-dasharray:.09 1;animation:run 12s linear infinite}}
-@keyframes drop{{from{{transform:translateY(-190px);opacity:0}}}}
-@keyframes bob{{0%,100%{{translate:0 0}}50%{{translate:0 -7px}}}}
-@keyframes run{{from{{stroke-dashoffset:.09}}to{{stroke-dashoffset:-.91}}}}
-@media (prefers-reduced-motion:reduce){{.w{{animation:none}}.trail,.ball{{display:none}}}}
-</style>
-<rect width="1200" height="580" rx="28" fill="#11161f"/>
-<text x="48" y="76" font-size="46" font-weight="750" fill="#e6edf3">{cal["totalContributions"]:,} contributions</text>
-<text x="48" y="112" font-size="23" fill="#919ba8">in the last year. These are the latest {WEEKS} weeks, and an optimizer trying to climb them</text>
-{"".join(out)}{ball}
-<g font-size="23" fill="#919ba8"><text x="48" y="536">best day <tspan fill="#ffc76b" font-weight="700">{top}</tspan></text><text x="210" y="536">longest streak <tspan fill="#5aa2ee" font-weight="700">{streak} days</tspan></text></g>
-</svg>'''
-open(sys.argv[1], "w").write(svg)
+CW, CH, COLS, ROWS, GROUND, SHOW, TALL = 10, 19, 116, 32, 28, 36, 19
+rng = random.Random(days[-1]["date"]); grid = {}                    # (col, row) -> (char, class)
+def put(x, y, s, c):
+    for k, q in enumerate(s):
+        if q != " " and 0 <= x + k < COLS and 0 <= y < ROWS: grid[x + k, y] = (q, c)
+for _ in range(95): put(rng.randrange(2, COLS - 2), rng.randrange(1, GROUND - 6), rng.choice(".'.'`*+."), "s%d" % rng.randrange(3))
+for x, y in [q for q in grid if q[1] < 4 and q[0] < 52 or q[1] < 9 and q[0] > COLS - 18]: del grid[x, y]
+for k, l in enumerate(["  _..._  ", ".::'   `.", ":::     :", ":::     :", "`::.   .'", "  `':..' "]): put(COLS - 16, 2 + k, l, "m")
+recent = days[-SHOW:]; hot = max(range(SHOW), key=lambda i: recent[i]["contributionCount"])
+for i, d in enumerate(recent):
+    n, x = d["contributionCount"], 4 + i * 3; h = 1 + round((TALL - 1) * (n / top) ** .5) if n else 0; day = datetime.date.fromisoformat(d["date"])
+    if not h: put(x, GROUND - 1, "...", "g"); continue
+    c = "h" if n >= .5 * top else "b" if n >= .12 * top else "a"
+    for y in range(GROUND - h, GROUND):
+        for k in range(3): grid.pop((x + k, y), None)
+        put(x, y, "|", c); put(x + 2, y, "|", c); put(x + 1, y, *(("#", "w%d" % rng.randrange(4)) if rng.random() < .55 else (":", "o")))
+    grid.pop((x + 1, GROUND - h - 1), None); put(x, GROUND - h - 1, ".-.", c)
+    if i == hot: put(x + 1, GROUND - h - 2, "|", "h"); put(x + 1, GROUND - h - 3, "*", "r")
+    if day.day == 1 or i == 0: put(x, GROUND + 1, f"{day:%b}", "t")
+    elif day.weekday() == 0 and day.day > 2: put(x, GROUND + 1, str(day.day), "g")
+put(1, GROUND, "=" * (COLS - 2), "g")
+put(4, 1, f'{cal["totalContributions"]:,} contributions in the last year', "T"); put(4, 2, f"one tower per day, last {SHOW} days", "t")
+put(4, ROWS - 2, f"tallest: {top}   longest streak: {streak} days", "t")
+runs = []
+for y in range(ROWS):
+    x = 0
+    while x < COLS:
+        if (x, y) not in grid: x += 1; continue
+        c = grid[x, y][1]; s = ""; x0 = x
+        while (x, y) in grid and grid[x, y][1] == c or (c in "tT" and s and (x + 1, y) in grid and grid[x + 1, y][1] == c): s += grid.get((x, y), (" ",))[0]; x += 1
+        e = s.replace("&", "&amp;").replace("<", "&lt;"); runs.append(f'<text x="{20 + x0 * CW}" y="{16 + y * CH}" class="{c}" textLength="{len(s) * CW}">{e}</text>')
+open(sys.argv[1], "w").write(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 {ROWS * CH + 12}" role="img" aria-label="{cal["totalContributions"]} contributions in the last year, drawn as an ASCII city at night with one tower per day">
+<style>text{{font:700 16.6px ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;white-space:pre}}
+.g{{fill:#3a4a63}}.t{{fill:#919ba8}}.T{{fill:#e6edf3}}.m{{fill:#fff3dc}}.a{{fill:#2a62c4}}.b{{fill:#5aa2ee}}.h{{fill:#ffc76b}}.o{{fill:#22304a}}.r{{fill:#ff9a3c;animation:k 1.4s steps(1) infinite}}
+.w0,.w1,.w2,.w3{{fill:#ffc76b;animation:k 7s steps(1) infinite}}.w1{{animation-duration:11s;animation-delay:-3s}}.w2{{animation-duration:9s;animation-delay:-6s}}.w3{{animation:none}}
+.s0,.s1,.s2{{fill:#7f93b2;animation:k 3s ease-in-out infinite}}.s1{{animation-delay:-1s}}.s2{{animation-delay:-2s}}@keyframes k{{50%{{opacity:.15}}}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style><rect width="1200" height="{ROWS * CH + 12}" rx="16" fill="#0d131d"/>{"".join(runs)}</svg>''')
